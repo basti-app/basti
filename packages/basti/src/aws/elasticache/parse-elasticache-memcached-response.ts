@@ -67,7 +67,7 @@ export const parseMemcachedCacheClusteWithSpecificNoderResponse: (
       Port: z.number(),
     }),
     Engine: z.string(),
-    CacheNodes: z.any(),
+    CacheNodes: z.any().optional(),
     CacheSubnetGroupName: z.string(),
     SecurityGroups: z
       .array(
