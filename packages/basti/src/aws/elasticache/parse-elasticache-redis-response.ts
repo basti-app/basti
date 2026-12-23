@@ -72,7 +72,7 @@ export const parseElasticacheReplicationGroupCMDResponse: (
   response?: ReplicationGroup
 ) => AwsElasticacheRedisGenericObject = z
   .object({
-    NodeGroups: z.any(),
+    NodeGroups: z.any().optional(),
     ReplicationGroupId: z.string(),
   })
   .transform(response => ({
@@ -94,7 +94,7 @@ export const parseElasticacheReplicationGroupCMEResponse: (
       Port: z.number(),
     }),
     ClusterMode: z.string(),
-    NodeGroups: z.any(),
+    NodeGroups: z.any().optional(),
   })
   .transform(response => ({
     identifier: response.ReplicationGroupId,
@@ -126,7 +126,7 @@ const transformNodeGroupMemberResponse: (
       Address: z.string(),
       Port: z.number(),
     }),
-    NodeGroups: z.any(),
+    NodeGroups: z.any().optional(),
   })
   .transform(response => ({
     identifier: response.CacheClusterId,
